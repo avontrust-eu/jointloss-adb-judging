@@ -6,10 +6,10 @@ Run package commands from the repository root with Python 3.12. For example:
 
 ```bash
 python -m quantassess.quantassess
-python -m quantassess.verify_release --portable --check-manifest --out review-output
+python -m quantassess.reviewer_benchmark
 ```
 
-The command-line entry points are modules so they use the same package imports as tests and other project tools. The project-level `README` describes the supported environment and summarizes the saved evidence. Mathematical and release checks are maintained in `tests/`.
+The command-line entry points are modules so they use the same package imports as tests and other project tools. The project-level `README` describes the supported environment and summarizes the saved evidence. The full release check requires files omitted from this public snapshot and is not supported here.
 
 ## Module guide
 
@@ -18,6 +18,5 @@ The command-line entry points are modules so they use the same package imports a
 - `compressed_queries.py`, `importance_v7.py`, `intervals.py`, and `query_cache.py` provide sampling, rare-event, uncertainty, and query utilities.
 - `benchmark*.py`, `study_v2.py`, `research_v4.py`, and `frontier_v7.py` run or summarize named benchmark studies.
 - `verify_release.py`, `frozen_phase1_audit.py`, `phase1_source_recovery.py`, and `platform_resources.py` check release evidence, recovered files, and platform measurements.
-- `package_release.py`, `make_response.py`, `render_proposals.py`, and the `write_*` modules build reports and release outputs from saved evidence.
 
-Files in this package are current source unless their name or documentation identifies them as a historical study generator or compatibility module. Frozen Phase 1 source is stored separately under `external/phase1-source/`.
+Files in this package are current source unless their name or documentation identifies them as a historical study generator or compatibility module. Frozen Phase 1 source and private release inputs are excluded from this snapshot.
