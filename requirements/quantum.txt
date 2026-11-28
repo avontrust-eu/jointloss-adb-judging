@@ -1,0 +1,7 @@
+dill==0.4.1
+numpy==2.3.5
+qiskit==2.6.2
+qiskit-aer==0.17.2
+rustworkx==0.18.1
+scipy==1.17.0
+stevedore==5.9.1

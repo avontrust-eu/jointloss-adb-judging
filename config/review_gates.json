@@ -1,0 +1,29 @@
+{
+  "revision": 11,
+  "component": "two-country precipitation joint-trigger circuit",
+  "thresholds": {
+    "classical_probability_absolute_error": 1e-10,
+    "prepared_probability_absolute_error": 1e-10,
+    "amplification_absolute_error": 1e-10,
+    "synthesis_relative_bias": 0.0025,
+    "component_max_observed_relative_point_error": 0.05,
+    "classical_all_targets_relative_error": 1e-08,
+    "component_qubits": 3,
+    "component_max_grover_power": 16,
+    "component_preparation_t_count": 100000
+  },
+  "continue": "Only bounded component research after every numerical gate and the complete test suite pass; independent specialist review remains required.",
+  "stop_or_repair": "Any failed numerical gate, dependency mismatch, test failure, or unsupported scope claim stops a passing release decision.",
+  "quantum_advantage": "STOP: no measured end-to-end advantage over the strongest applicable classical method is established.",
+  "full_model_quantum_claim": "BLOCKED: direct term preparation is available, but coherent annual-to-term oracle is not built",
+  "review_required": [
+    "Oracle definition, reversibility and bit ordering",
+    "Independent classical references",
+    "Finite-shot confidence assumptions and precision allocation",
+    "Synthesis bias, inverse/preparation cost and compiled resource counts",
+    "Matched classical comparison and full-model scope"
+  ],
+  "budget_note": "Engineering limits for this three-qubit component, chosen after the Revision 8 pilot; not preregistered advantage thresholds.",
+  "threshold_provenance": "Unchanged Revision 9 precipitation-component limits; not optimized full-model acceptance criteria",
+  "phase1_freeze": "No new Phase 1 experiments. External optimized source is incomplete; report its audit separately."
+}

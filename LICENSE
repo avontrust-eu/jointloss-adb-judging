@@ -1,0 +1,19 @@
+Copyright (c) 2026 QuantAssess contributors. All rights reserved.
+
+Use, reproduction, modification, and distribution of this software and its documentation require prior written permission from the copyright holders, except as permitted by applicable law or under a separate license. Third-party materials remain subject to their respective terms.
+
+Third-party data and external materials
+
+This repository includes or refers to third-party data and external materials for research and survey purposes. Their inclusion does not imply endorsement by the respective providers. Each source remains subject to its own terms, conditions, and attribution requirements.
+
+1. Asian Development Bank (ADB), Quantum Joint Loss Challenge brief, including Table 5. Source: https://challenges.adb.org/en/challenges/quantum-joint-loss-challenge
+2. Asian Development Bank (ADB), Kyrgyz Republic (KGZ) and Tajikistan (TAJ) catastrophe bond prospectuses and related public offering materials.
+3. Asian Development Bank (ADB), official `adb_terms.json` from the `joint-loss-baseline` v0.5.0 release.
+4. World Bank, Evaluating the Impact of Disasters (ELT) data, including `seismic.npz` and `flood.npz`. Frozen-set rows marked `NOT_COMPUTED_ELT_NEEDS_OFFICIAL_MODEL` were not computed using an official ELT model.
+5. U.S. Geological Survey (USGS), ComCat earthquake catalog.
+6. International Seismological Centre (ISC), ISC-GEM Global Instrumental Earthquake Catalogue.
+7. U.S. National Oceanic and Atmospheric Administration (NOAA), Global Historical Climatology Network (GHCN).
+8. ERA5 reanalysis data accessed via Open-Meteo.
+9. NASA Global Precipitation Measurement (GPM) mission, Integrated Multi-satellitE Retrievals for GPM (IMERG).
+
+Survey-only and source-use note: references to data resources in this repository are for source identification and survey purposes. Other datasets listed in `resources.csv`, beyond the materials specifically identified above, were candidate sources only; their listing does not mean they were obtained, incorporated, or used. Confidential ADB payout tables were not obtained or used. The named third-party materials remain governed by their respective providers' licenses and terms.

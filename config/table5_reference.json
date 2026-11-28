@@ -1,0 +1,58 @@
+{
+  "status": "TRANSCRIBED_ROUNDED_OFFICIAL_TABLE_5",
+  "source_file": "01-ADB-Quantum-Innovation-Challenge-Brief.pdf",
+  "source_sha256": "cf731f2ac6e4db319ca8762fdd3b3b0d72de7dffb8c5781addcc66a164da1000",
+  "page": 5,
+  "target_order": [
+    "expected_principal_loss_usd",
+    "joint_attachment",
+    "loss_above_80m",
+    "stop_loss_above_80m_usd",
+    "both_exhausted"
+  ],
+  "rounding_half_units": [
+    5000,
+    5e-06,
+    5e-06,
+    0.5,
+    5e-07
+  ],
+  "values": {
+    "adb-base": [
+      10060000,
+      0.04414,
+      0.01205,
+      282355,
+      3.2e-05
+    ],
+    "adb-independent": [
+      10060000,
+      0.02716,
+      0.00719,
+      171266,
+      4e-06
+    ],
+    "adb-common-shock": [
+      10060000,
+      0.05053,
+      0.01607,
+      385043,
+      4.4e-05
+    ],
+    "adb-rain-stress": [
+      11170000,
+      0.07046,
+      0.01322,
+      306286,
+      6.9e-05
+    ],
+    "adb-rain-cover": [
+      9970000,
+      0.04414,
+      0.007,
+      170927,
+      3.2e-05
+    ]
+  },
+  "limits": "Rounded printed values. Do not use as full-precision ground truth at relative tolerance 1e-8."
+}

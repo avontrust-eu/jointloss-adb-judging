@@ -1,0 +1,21 @@
+scenario,budget,method,rel_rmse,coverage,pilot_paths,cold_start_paths
+adb-base,4096,adaptive cross-entropy IS,0.32423470250722336,0.9375,139260,139260
+adb-base,4096,"tuned IS (existing, same seeds)",0.19134266602824102,0.96875,0,1000000
+adb-base,139264,adaptive cross-entropy IS,0.08484309346063364,0.9375,139260,139260
+adb-base,139264,"tuned IS (existing, same seeds)",0.038424956559506854,0.90625,0,1000000
+adb-independent,4096,adaptive cross-entropy IS,0.6160713322657931,0.46875,83556,83556
+adb-independent,4096,"tuned IS (existing, same seeds)",0.3832802640685816,0.9375,0,1000000
+adb-independent,139264,adaptive cross-entropy IS,0.4294825124001674,0.59375,83556,83556
+adb-independent,139264,"tuned IS (existing, same seeds)",0.06333614841843398,0.96875,0,1000000
+adb-common-shock,4096,adaptive cross-entropy IS,0.28923815507745715,0.96875,194964,194964
+adb-common-shock,4096,"tuned IS (existing, same seeds)",0.19879837478348147,0.96875,0,1000000
+adb-common-shock,139264,adaptive cross-entropy IS,0.0641359889581556,0.9375,194964,194964
+adb-common-shock,139264,"tuned IS (existing, same seeds)",0.03185929838466434,0.96875,0,1000000
+adb-rain-stress,4096,adaptive cross-entropy IS,0.45973848396571626,0.78125,167112,167112
+adb-rain-stress,4096,"tuned IS (existing, same seeds)",0.1431839756387991,0.96875,0,1000000
+adb-rain-stress,139264,adaptive cross-entropy IS,0.11563223366259705,0.875,167112,167112
+adb-rain-stress,139264,"tuned IS (existing, same seeds)",0.025345965566045167,0.875,0,1000000
+adb-rain-cover,4096,adaptive cross-entropy IS,0.24262574575229953,0.8125,83556,83556
+adb-rain-cover,4096,"tuned IS (existing, same seeds)",0.09557688099103212,0.96875,0,1000000
+adb-rain-cover,139264,adaptive cross-entropy IS,0.042936359638161066,1.0,83556,83556
+adb-rain-cover,139264,"tuned IS (existing, same seeds)",0.016323134167751885,0.96875,0,1000000

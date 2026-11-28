@@ -1,0 +1,603 @@
+{
+  "schema": "quantassess-adaptive-ce-v1",
+  "experiment": "Adaptive cross-entropy IS vs existing tuned IS, dual-exhaustion target",
+  "scope": "Classical sampler study on exact enumerations; pilots charged to the adaptive method; no quantum or advantage claim.",
+  "protocol": {
+    "level_quantile": 0.1,
+    "smoothing": 0.5,
+    "pilot_batches": 12,
+    "batch_size": 27852,
+    "eval_budgets": [
+      4096,
+      139264
+    ],
+    "eval_seeds": 32,
+    "seed_base": 20261601,
+    "seed_disjointness": "tuning 20261107..38, schedule search 20261201..32, weighted-QAE study 20261401..464 all avoided",
+    "logxio_precedent": "4,096-evaluation arm and 32 independent seeds follow the logxio adaptive-cross-entropy protocol shape"
+  },
+  "environment": {
+    "python": "3.14.9",
+    "numpy": "2.5.4",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "provenance": {
+    "quantassess\\adaptive_ce_is.py": "d45539c601f9ee8a90dbdb79c8617c39565b4a91cc3b2cec5df5ff9ff17ef94c",
+    "quantassess\\benchmark.py": "abb4dfcddb0e9fce6d43f103194315243452630a8bdaa429c67b313f3a84e263",
+    "quantassess\\tuned_baselines.py": "25d077909acb21199e621ea9aeb5337a292681399158dc902f738e3e9a277499"
+  },
+  "scenarios": [
+    {
+      "scenario": "adb-base",
+      "target": "Both exhausted",
+      "exact_probability": 3.1633046309179134e-05,
+      "adaptive_cross_entropy": {
+        "family": "product-form annual proposal, non-parametric over 100 states per year",
+        "rho": 0.1,
+        "smoothing_alpha": 0.5,
+        "max_batches": 12,
+        "batch_size": 27852,
+        "batches_run": 5,
+        "trajectory": [
+          {
+            "batch": 1,
+            "level": 0.4375,
+            "elite_size": 157,
+            "positive_paths_in_batch": 1234,
+            "event_paths_in_batch": 0,
+            "elite_mean_score": 0.647093949044586,
+            "tvd_to_previous": 0.4664133923175303
+          },
+          {
+            "batch": 2,
+            "level": 0.875,
+            "elite_size": 10095,
+            "positive_paths_in_batch": 19612,
+            "event_paths_in_batch": 1086,
+            "elite_mean_score": 0.888447251114413,
+            "tvd_to_previous": 0.22663336820728985
+          },
+          {
+            "batch": 3,
+            "level": 0.875,
+            "elite_size": 19830,
+            "positive_paths_in_batch": 25424,
+            "event_paths_in_batch": 2211,
+            "elite_mean_score": 0.8889372163388805,
+            "tvd_to_previous": 0.11762129930920864
+          },
+          {
+            "batch": 4,
+            "level": 0.875,
+            "elite_size": 23389,
+            "positive_paths_in_batch": 26801,
+            "event_paths_in_batch": 2630,
+            "elite_mean_score": 0.8890557527042627,
+            "tvd_to_previous": 0.0742858389532303
+          },
+          {
+            "batch": 5,
+            "level": 1.0,
+            "elite_size": 2808,
+            "positive_paths_in_batch": 27317,
+            "event_paths_in_batch": 2808,
+            "elite_mean_score": 1.0,
+            "tvd_to_previous": 0.3112625701016017
+          }
+        ],
+        "final_level": 1.0,
+        "pilot_paths_charged": 139260,
+        "cold_start_paths": 139260,
+        "amortised_pilot_paths_per_evaluation": {
+          "R=32": 4351.875,
+          "R=1000": 139.26
+        },
+        "tuning_seconds": 0.034427199978381395,
+        "tvd_to_p": 0.8672626415268712,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 1.0256531359453917e-05,
+            "empirical_relative_rmse": 0.32423470250722336,
+            "bias": 2.7059258907575595e-06,
+            "wald95_coverage": 0.9375
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 2.683845504454237e-06,
+            "empirical_relative_rmse": 0.08484309346063364,
+            "bias": 4.947577118449267e-08,
+            "wald95_coverage": 0.9375
+          }
+        }
+      },
+      "tuned_is": {
+        "theta": 7.960590765986444,
+        "objective_evaluations": 25,
+        "enumerated_paths_for_tuning": 1000000,
+        "tuning_seconds": 0.4393060998991132,
+        "exact_variance_rmse_at_anchor": 1.0632947446428172e-06,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 6.052751415393145e-06,
+            "empirical_relative_rmse": 0.19134266602824102,
+            "bias": -1.2787508833621076e-06,
+            "wald95_coverage": 0.96875
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 1.2154984302750768e-06,
+            "empirical_relative_rmse": 0.038424956559506854,
+            "bias": 1.238839788413916e-08,
+            "wald95_coverage": 0.90625
+          }
+        }
+      }
+    },
+    {
+      "scenario": "adb-independent",
+      "target": "Both exhausted",
+      "exact_probability": 3.923917930753111e-06,
+      "adaptive_cross_entropy": {
+        "family": "product-form annual proposal, non-parametric over 100 states per year",
+        "rho": 0.1,
+        "smoothing_alpha": 0.5,
+        "max_batches": 12,
+        "batch_size": 27852,
+        "batches_run": 3,
+        "trajectory": [
+          {
+            "batch": 1,
+            "level": 0.4375,
+            "elite_size": 92,
+            "positive_paths_in_batch": 779,
+            "event_paths_in_batch": 0,
+            "elite_mean_score": 0.6300951086956522,
+            "tvd_to_previous": 0.5664329854422324
+          },
+          {
+            "batch": 2,
+            "level": 0.875,
+            "elite_size": 8771,
+            "positive_paths_in_batch": 19727,
+            "event_paths_in_batch": 1467,
+            "elite_mean_score": 0.8959069661384107,
+            "tvd_to_previous": 0.2364325210388514
+          },
+          {
+            "batch": 3,
+            "level": 1.0,
+            "elite_size": 3266,
+            "positive_paths_in_batch": 25096,
+            "event_paths_in_batch": 3266,
+            "elite_mean_score": 1.0,
+            "tvd_to_previous": 0.3108235564836165
+          }
+        ],
+        "final_level": 1.0,
+        "pilot_paths_charged": 83556,
+        "cold_start_paths": 83556,
+        "amortised_pilot_paths_per_evaluation": {
+          "R=32": 2611.125,
+          "R=1000": 83.556
+        },
+        "tuning_seconds": 0.06501739984378219,
+        "tvd_to_p": 0.8776733481579657,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 2.4174133473007032e-06,
+            "empirical_relative_rmse": 0.6160713322657931,
+            "bias": -1.3158011770527063e-06,
+            "wald95_coverage": 0.46875
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 1.685254131351912e-06,
+            "empirical_relative_rmse": 0.4294825124001674,
+            "bias": -1.5652537508901844e-07,
+            "wald95_coverage": 0.59375
+          }
+        }
+      },
+      "tuned_is": {
+        "theta": 9.043070350297763,
+        "objective_evaluations": 26,
+        "enumerated_paths_for_tuning": 1000000,
+        "tuning_seconds": 1.4084850000217557,
+        "exact_variance_rmse_at_anchor": 2.861250026835529e-07,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 1.5039603006824948e-06,
+            "empirical_relative_rmse": 0.3832802640685816,
+            "bias": -7.074902676238617e-08,
+            "wald95_coverage": 0.9375
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 2.4852584844393335e-07,
+            "empirical_relative_rmse": 0.06333614841843398,
+            "bias": -2.728489929581027e-08,
+            "wald95_coverage": 0.96875
+          }
+        }
+      }
+    },
+    {
+      "scenario": "adb-common-shock",
+      "target": "Both exhausted",
+      "exact_probability": 4.400154217606948e-05,
+      "adaptive_cross_entropy": {
+        "family": "product-form annual proposal, non-parametric over 100 states per year",
+        "rho": 0.1,
+        "smoothing_alpha": 0.5,
+        "max_batches": 12,
+        "batch_size": 27852,
+        "batches_run": 7,
+        "trajectory": [
+          {
+            "batch": 1,
+            "level": 0.5250000000000057,
+            "elite_size": 141,
+            "positive_paths_in_batch": 1404,
+            "event_paths_in_batch": 1,
+            "elite_mean_score": 0.7825797872340425,
+            "tvd_to_previous": 0.43961313552214154
+          },
+          {
+            "batch": 2,
+            "level": 0.875,
+            "elite_size": 13171,
+            "positive_paths_in_batch": 20701,
+            "event_paths_in_batch": 1432,
+            "elite_mean_score": 0.8885904638979576,
+            "tvd_to_previous": 0.2020363699634148
+          },
+          {
+            "batch": 3,
+            "level": 0.875,
+            "elite_size": 21259,
+            "positive_paths_in_batch": 25573,
+            "event_paths_in_batch": 2365,
+            "elite_mean_score": 0.8889058751587563,
+            "tvd_to_previous": 0.10652233635769383
+          },
+          {
+            "batch": 4,
+            "level": 0.875,
+            "elite_size": 24043,
+            "positive_paths_in_batch": 26776,
+            "event_paths_in_batch": 2666,
+            "elite_mean_score": 0.8888605831219066,
+            "tvd_to_previous": 0.0664830296895985
+          },
+          {
+            "batch": 5,
+            "level": 0.875,
+            "elite_size": 25420,
+            "positive_paths_in_batch": 27286,
+            "event_paths_in_batch": 2662,
+            "elite_mean_score": 0.8880900865460267,
+            "tvd_to_previous": 0.04486647797956852
+          },
+          {
+            "batch": 6,
+            "level": 0.875,
+            "elite_size": 26112,
+            "positive_paths_in_batch": 27453,
+            "event_paths_in_batch": 2730,
+            "elite_mean_score": 0.8880687040441176,
+            "tvd_to_previous": 0.038119375194443084
+          },
+          {
+            "batch": 7,
+            "level": 1.0,
+            "elite_size": 2770,
+            "positive_paths_in_batch": 27599,
+            "event_paths_in_batch": 2770,
+            "elite_mean_score": 1.0,
+            "tvd_to_previous": 0.31265060422981017
+          }
+        ],
+        "final_level": 1.0,
+        "pilot_paths_charged": 194964,
+        "cold_start_paths": 194964,
+        "amortised_pilot_paths_per_evaluation": {
+          "R=32": 6092.625,
+          "R=1000": 194.964
+        },
+        "tuning_seconds": 0.1778047000989318,
+        "tvd_to_p": 0.879501743819243,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 1.2726924879569257e-05,
+            "empirical_relative_rmse": 0.28923815507745715,
+            "bias": -2.5349208561756343e-06,
+            "wald95_coverage": 0.96875
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 2.82208242314621e-06,
+            "empirical_relative_rmse": 0.0641359889581556,
+            "bias": 2.178848560411897e-07,
+            "wald95_coverage": 0.9375
+          }
+        }
+      },
+      "tuned_is": {
+        "theta": 7.409374125593892,
+        "objective_evaluations": 26,
+        "enumerated_paths_for_tuning": 1000000,
+        "tuning_seconds": 1.4174359000753611,
+        "exact_variance_rmse_at_anchor": 1.4798445374902446e-06,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 8.747435072569429e-06,
+            "empirical_relative_rmse": 0.19879837478348147,
+            "bias": -7.828284946387863e-07,
+            "wald95_coverage": 0.96875
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 1.4018582615727903e-06,
+            "empirical_relative_rmse": 0.03185929838466434,
+            "bias": 5.821256657862373e-07,
+            "wald95_coverage": 0.96875
+          }
+        }
+      }
+    },
+    {
+      "scenario": "adb-rain-stress",
+      "target": "Both exhausted",
+      "exact_probability": 6.924565668457673e-05,
+      "adaptive_cross_entropy": {
+        "family": "product-form annual proposal, non-parametric over 100 states per year",
+        "rho": 0.1,
+        "smoothing_alpha": 0.5,
+        "max_batches": 12,
+        "batch_size": 27852,
+        "batches_run": 6,
+        "trajectory": [
+          {
+            "batch": 1,
+            "level": 0.21875,
+            "elite_size": 540,
+            "positive_paths_in_batch": 1981,
+            "event_paths_in_batch": 1,
+            "elite_mean_score": 0.35138888888888886,
+            "tvd_to_previous": 0.42618769749238217
+          },
+          {
+            "batch": 2,
+            "level": 0.875,
+            "elite_size": 4138,
+            "positive_paths_in_batch": 17955,
+            "event_paths_in_batch": 373,
+            "elite_mean_score": 0.8862675205413243,
+            "tvd_to_previous": 0.3216795869109022
+          },
+          {
+            "batch": 3,
+            "level": 0.875,
+            "elite_size": 17179,
+            "positive_paths_in_batch": 25608,
+            "event_paths_in_batch": 1769,
+            "elite_mean_score": 0.8878718202456487,
+            "tvd_to_previous": 0.14079807332468974
+          },
+          {
+            "batch": 4,
+            "level": 0.875,
+            "elite_size": 22297,
+            "positive_paths_in_batch": 26965,
+            "event_paths_in_batch": 2376,
+            "elite_mean_score": 0.888320177602368,
+            "tvd_to_previous": 0.08446130973919017
+          },
+          {
+            "batch": 5,
+            "level": 0.875,
+            "elite_size": 24344,
+            "positive_paths_in_batch": 27420,
+            "event_paths_in_batch": 2689,
+            "elite_mean_score": 0.8888073036477161,
+            "tvd_to_previous": 0.0576101847124964
+          },
+          {
+            "batch": 6,
+            "level": 1.0,
+            "elite_size": 2908,
+            "positive_paths_in_batch": 27598,
+            "event_paths_in_batch": 2908,
+            "elite_mean_score": 1.0,
+            "tvd_to_previous": 0.31229352414632505
+          }
+        ],
+        "final_level": 1.0,
+        "pilot_paths_charged": 167112,
+        "cold_start_paths": 167112,
+        "amortised_pilot_paths_per_evaluation": {
+          "R=32": 5222.25,
+          "R=1000": 167.112
+        },
+        "tuning_seconds": 0.14141399995423853,
+        "tvd_to_p": 0.8828185967410211,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 3.183489322537777e-05,
+            "empirical_relative_rmse": 0.45973848396571626,
+            "bias": -5.966684311791372e-06,
+            "wald95_coverage": 0.78125
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 8.007029953870952e-06,
+            "empirical_relative_rmse": 0.11563223366259705,
+            "bias": -1.9902478756470368e-07,
+            "wald95_coverage": 0.875
+          }
+        }
+      },
+      "tuned_is": {
+        "theta": 7.925925910644864,
+        "objective_evaluations": 26,
+        "enumerated_paths_for_tuning": 1000000,
+        "tuning_seconds": 1.4398147000465542,
+        "exact_variance_rmse_at_anchor": 1.6110245866056245e-06,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 9.91486841981708e-06,
+            "empirical_relative_rmse": 0.1431839756387991,
+            "bias": -9.684536613707392e-07,
+            "wald95_coverage": 0.96875
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 1.7550980299254672e-06,
+            "empirical_relative_rmse": 0.025345965566045167,
+            "bias": 1.2625817221557185e-07,
+            "wald95_coverage": 0.875
+          }
+        }
+      }
+    },
+    {
+      "scenario": "adb-rain-cover",
+      "target": "Both exhausted",
+      "exact_probability": 3.1633046309179134e-05,
+      "adaptive_cross_entropy": {
+        "family": "product-form annual proposal, non-parametric over 100 states per year",
+        "rho": 0.1,
+        "smoothing_alpha": 0.5,
+        "max_batches": 12,
+        "batch_size": 27852,
+        "batches_run": 3,
+        "trajectory": [
+          {
+            "batch": 1,
+            "level": 0.375,
+            "elite_size": 176,
+            "positive_paths_in_batch": 1234,
+            "event_paths_in_batch": 0,
+            "elite_mean_score": 0.5450994318181818,
+            "tvd_to_previous": 0.47581149686781715
+          },
+          {
+            "batch": 2,
+            "level": 0.75,
+            "elite_size": 10197,
+            "positive_paths_in_batch": 19858,
+            "event_paths_in_batch": 1252,
+            "elite_mean_score": 0.7836741198391683,
+            "tvd_to_previous": 0.22840012742724683
+          },
+          {
+            "batch": 3,
+            "level": 1.0,
+            "elite_size": 3152,
+            "positive_paths_in_batch": 25553,
+            "event_paths_in_batch": 3152,
+            "elite_mean_score": 1.0,
+            "tvd_to_previous": 0.3032072096977937
+          }
+        ],
+        "final_level": 1.0,
+        "pilot_paths_charged": 83556,
+        "cold_start_paths": 83556,
+        "amortised_pilot_paths_per_evaluation": {
+          "R=32": 2611.125,
+          "R=1000": 83.556
+        },
+        "tuning_seconds": 0.06693419977091253,
+        "tvd_to_p": 0.8294931714566409,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 7.674991451181614e-06,
+            "empirical_relative_rmse": 0.24262574575229953,
+            "bias": -8.404224421054991e-07,
+            "wald95_coverage": 0.8125
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 1.3582078527815188e-06,
+            "empirical_relative_rmse": 0.042936359638161066,
+            "bias": -4.025159129423183e-08,
+            "wald95_coverage": 1.0
+          }
+        }
+      },
+      "tuned_is": {
+        "theta": 9.681665701676797,
+        "objective_evaluations": 25,
+        "enumerated_paths_for_tuning": 1000000,
+        "tuning_seconds": 1.3366036999505013,
+        "exact_variance_rmse_at_anchor": 6.055239758065332e-07,
+        "arms": {
+          "4096": {
+            "paths_per_replicate": 4096,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 3.023387902476222e-06,
+            "empirical_relative_rmse": 0.09557688099103212,
+            "bias": -8.023309057893997e-07,
+            "wald95_coverage": 0.96875
+          },
+          "139264": {
+            "paths_per_replicate": 139264,
+            "seeds": 32,
+            "seed_range": "20262601..20262632",
+            "empirical_rmse": 5.163504590394396e-07,
+            "empirical_relative_rmse": 0.016323134167751885,
+            "bias": -8.142211062106205e-08,
+            "wald95_coverage": 0.96875
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_seconds": 35.057331199990585
+}
