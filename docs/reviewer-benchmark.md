@@ -60,4 +60,4 @@ The official seven-case run is pending access to the pinned archive. The self-co
 
 ## Scope of the official checker
 
-The instructions above describe a separate seven-case check. They do not reproduce the prior provisional 13-case evaluation-v1 result cited in the project README. This snapshot includes neither the frozen 13-case replay bundle nor its saved evaluator report. Private inputs remain excluded.
+The instructions above describe a separate seven-case check. They do not reproduce the prior provisional 13-case evaluation-v1 result cited in the project README. This snapshot includes a [team-prepared sanitized report extract, per-case CSV and recorded replay result](../dist/official-parity-linux/README.md). The frozen 13-case replay bundle and original full report remain private. These records preserve the provisional status and do not turn the separate seven-case command into a reproduction of the historical 13-case run.

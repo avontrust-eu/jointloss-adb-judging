@@ -17,6 +17,18 @@ The test badge records the prior full-project run; it is not a test run of this 
 
 > **Read this before anything else.** We do not claim a quantum advantage, and nothing in this repository establishes one. The losses are synthetic. For the model we studied, exact classical inference is still the method we would use in practice. Every result below comes with the scope it was measured in, including the ones that went against us.
 
+## Evidence at a glance
+
+| Result | Evidence | What a judge can check |
+|---|---|---|
+| Table 5: 25/25 cells | [Result JSON](dist/reviewer-benchmark.json) · [reproduce](docs/reviewer-benchmark.md) | Public benchmark, 75/75 comparisons against each reference and the dependence-removal negative control. |
+| Prior provisional evaluator: 13/13 | [Report extract](dist/official-parity-linux/report-public.json) · [CSV](dist/official-parity-linux/summary.csv) | Historical verdicts, normalized errors and timings; execution and code review remain pending. |
+| Recorded replay: 13 fingerprints, 65 metrics | [Replay result](dist/official-parity-linux/validation-results.json) | A later recorded private replay, not a public runnable 13-case bundle. |
+| Terminal sampler and tuned baselines | [Sampler summary](dist/terminal-sampler/benchmark.md) · [comparison CSV](dist/tuned-baselines/comparison.csv) | Statistical results and their stated budgets. |
+| IBM Kingston | [Hardware evidence](research/hardware/README.md) | Team-prepared summaries with original C2/C3 failures and follow-up C3 results; no matched provider receipt. |
+
+See the [claim-to-result index](docs/EVIDENCE_INDEX.md) for commands and scope, and [SHA256SUMS.json](SHA256SUMS.json) for published-file integrity. Run `python verify_manifest.py` to check the hashes.
+
 ## Contents
 
 - [The short version](#the-short-version)
@@ -32,14 +44,14 @@ The test badge records the prior full-project run; it is not a test run of this 
 
 ## The short version
 
-This is a selected public judging snapshot. Private inputs, frozen robustness cases, the 13-case replay bundle and its saved evaluator report, raw hardware records, notebooks, commercial plans and source-repository history are excluded. Historical results are summaries of prior project runs.
+This is a selected public judging snapshot. Private inputs, frozen robustness cases, the runnable 13-case replay bundle and original full evaluator report, raw hardware records, notebooks, commercial plans and source-repository history are excluded. A sanitized historical evaluator extract, per-case summary and recorded replay result are included; they do not make the private 13-case run independently reproducible.
 
 We model joint losses from earthquake and precipitation shocks for a synthetic portfolio of two countries. The first thing we built was an exact classical answer, and we kept it as the yardstick for everything else. Importance sampling, scrambled Sobol sequences, tensor networks, amplitude-estimation simulations and a run on a real IBM machine all get measured against that answer.
 
 Here is what came out of it:
 
 - **The classical methods did the heavy lifting.** Tuned importance sampling had the lowest error in all 30 both-exhaustion and stop-loss cells.
-- **Prior provisional evaluator result.** 13 of 13 cases agreed, with a worst normalized RMSE of 6.42e-13. The replay bundle and saved report are absent from this snapshot.
+- **Prior provisional evaluator result.** 13 of 13 cases agreed, with a worst normalized RMSE of 6.42e-13. The [historical report extract and replay record](dist/official-parity-linux/README.md) preserve the pending execution and code review status; frozen inputs remain private.
 - **The quantum side stayed small and honest.** Ideal amplitude estimation reached 1.45% error at 1,062,912 state-preparation calls. The original 22 November Kingston run failed C2/C3; a later shallower C3 circuit passed three jobs on 28 November UTC. C2 remains unresolved.
 - **We kept the unflattering results in.** The hybrid router recorded `hybrid_advantage: false`; the original hardware run failed its probability-interval checks, and subsequent work has not established a C2 pass.
 
@@ -72,7 +84,7 @@ If a method disagrees with the exact reference, the method is wrong, not the ref
 | What we tested | What happened | Scope and caveats |
 |---|---|---|
 | Four classical methods on 5 scenarios × 5 targets × 3 path budgets | Tuned importance sampling has the lowest exact-variance RMSE in all 30 both-exhaustion and stop-loss cells and wins 40 of 75 cells overall. Scrambled Sobol wins 31 of 75. | A win means the lowest RMSE among the four methods in that cell. See the [comparison CSV](dist/tuned-baselines/comparison.csv) and the protocol. |
-| Prior provisional evaluation-v1 result (summary only) | 13/13 cases passed (7 public + 6 generated holdouts), 130 team runs, 65 metric cells, `protocol_eligible: true`. Worst normalized RMSE: 6.42e-13. Geometric team/exact time ratios: 1.0039× ADB DRB and 1.0087× World Bank ELT. | Provisional pending execution review and code review. The frozen 13-case replay bundle and saved evaluator report are absent. The [official checker instructions](docs/reviewer-benchmark.md#official-qjlb-checker) describe a separate seven-case check. |
+| Prior provisional evaluation-v1 result (historical extract) | 13/13 cases passed (7 public + 6 generated holdouts), 130 team runs, 65 metric cells, `protocol_eligible: true`. Worst normalized RMSE: 6.42e-13. Geometric team/exact time ratios: 1.0039× ADB DRB and 1.0087× World Bank ELT. | Provisional pending execution review and code review. The [sanitized report, CSV and replay record](dist/official-parity-linux/README.md) are available; the frozen inputs and original full report remain private. The [official checker instructions](docs/reviewer-benchmark.md#official-qjlb-checker) describe a separate seven-case check. |
 | Terminal sampler | **0.022%–0.075% relative RMSE** across 25 cells at 4,096 draws over 256 seeds. | [Terminal sampler benchmark](dist/terminal-sampler/benchmark.md). |
 | Timing against the reference solver, same host | Measured wall time was 10.4% and 12.7% lower on World Bank ELT across two seeds, using the geometric mean of three paired case medians per seed. ADB DRB was a tie, with each side winning one seed. | Sequential runs on one host; prior timing result, with detailed reports retained privately. No cross-host speedup claim. |
 | Adversarial test suite | 26,220 assertions passed. Four independent derivations agree to within 4.09e-13 relative. | 220 valid configurations, and 50 of 50 invalid inputs rejected. Detailed verification records are retained privately. |
@@ -210,10 +222,10 @@ None of this is about quantum methods. It is ordinary startup-cost engineering, 
 | Path | Public contents |
 |---|---|
 | `quantassess/` | Model, solver, sampling and benchmark modules |
-| `tests/` | Terminal sampler tests only |
+| `tests/` | Terminal sampler and Table 5 rounding tests |
 | `config/` | Table 5 reference and review thresholds |
 | `requirements/` | Dependency sets |
-| `docs/` | Reviewer benchmark and terminal sampler instructions |
+| `docs/` | Claim-to-result evidence index, reviewer benchmark and terminal sampler instructions |
 | `dist/` | Selected saved benchmark and comparison summaries |
 | `team_solver.py` | Solver for the public qjlb JSON contract |
 

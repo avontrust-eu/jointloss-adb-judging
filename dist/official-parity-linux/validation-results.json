@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "model_fingerprints_verified": 13,
+  "solver_cases_replayed": 13,
+  "metric_cells_checked": 65,
+  "errors": [],
+  "date": "2026-11-26",
+  "python": "3.12.14",
+  "qiskit": "2.6.2",
+  "qiskit_aer": "0.17.2",
+  "focused_tests_passed": 18,
+  "focused_tests_skipped": 0,
+  "recorded_suite_file_hashes_matching": 17,
+  "case_byte_mismatches": 0,
+  "frozen_solver_files_verified": 61,
+  "scope": "One fresh-process frozen-solver replay per case against recorded exact references, response contract and tolerances; not a rerun of the historical 130-run timing study or full release suite."
+}

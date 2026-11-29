@@ -1,0 +1,10 @@
+{
+  "prepared_by": "QuantAssess team",
+  "original_report_retained_privately": true,
+  "hash_scope": "Hashes identify the precise bytes; they do not authenticate execution or validate an unavailable original.",
+  "original_gzip_sha256": "cdc11962ef9cecc41328b04b0793f098c4a394a3bdd515565e18e3785980250d",
+  "original_decompressed_json_sha256": "a6f86c605c0b8a6367c5009f579934ee7b955bd1c9a5ed302013500a189ce8ef",
+  "public_report_sha256": "24f6bd4130782ca6e24bee39542338988e9e00a3f854c5d22bfd6dc576385404",
+  "summary_csv_sha256": "47f7164b024be4a890bad9a30d9023c8a036043d0d3a6445a2a0e584aaf4a864",
+  "recorded_replay_result_sha256": "133ad6f6f3e094520cd52038361378c516679023ae718e2153a91903305d4a2a"
+}

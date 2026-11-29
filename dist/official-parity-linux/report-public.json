@@ -1,0 +1,2254 @@
+{
+  "protocol": "evaluation-v1",
+  "ranking_status": "provisional_pending_execution_review",
+  "suite_sha256": "fe9c846697c83e576f20c96fab709c8eb3ccb7a5235d05b0dce2fa0cac372a2d",
+  "declared_execution": "classical_cpu",
+  "repeats": 10,
+  "baseline_samples": 8192,
+  "timeout_seconds": 60.0,
+  "official_repeat_count_met": true,
+  "verification": "code_review_required",
+  "timing_scope": "Fresh process: startup, loading, preparation, execution and result writing. Input staging and evaluator scoring excluded for every method.",
+  "workload_coverage_met": true,
+  "protocol_eligible": true,
+  "tracks": {
+    "adb_drb": {
+      "all_cases_pass": true,
+      "geometric_time_ratio": 1.00389541412417
+    },
+    "worldbank_elt": {
+      "all_cases_pass": true,
+      "geometric_time_ratio": 1.0087175692180368
+    }
+  },
+  "public_extract": {
+    "prepared_by": "QuantAssess team",
+    "scope": "Field-selected historical evaluator output; not organizer acceptance or independent execution attestation. Frozen inputs and the original full report remain private.",
+    "omitted_fields": [
+      "command",
+      "command_file_sha256",
+      "case input structure and tolerances",
+      "reference values, estimates, raw errors and bias",
+      "per-run payloads, identifiers and seeds"
+    ],
+    "case_composition": {
+      "public_cases": 7,
+      "team_generated_holdouts": 6
+    }
+  },
+  "environment": {
+    "version": "0.5.0",
+    "python": "3.12.11",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "source_sha256": {
+      "__init__.py": "f7d296be6c649c1540e436e1300ec52a981b917e8207a7550f18f6fa05296019",
+      "bond.py": "5b0f867816470fdac69188d09f1121f65dc68ba8d9240755e7fea64b6e43f9ea",
+      "cli.py": "1dbafa5815e61597e614366628db4e8910afb76bb20da67808a54dc085998508",
+      "evaluation.py": "f0248efa281b43aebc634ae8fc209506fc0ae9e1ec92966938486dfca664cbf4",
+      "holdout.py": "e9499212a36a81ef832a56930434fa667566f293e2467619d8e12ddee6fffde0",
+      "model.py": "bfae7be5c540c0a9c9cadcf6f8277b03430e3016d56ec0374be7eae858c99228",
+      "validation.py": "b63e56fea8e78dd93dacf0718742a5a391738fac61fbc76fa0a1acaa8e26a8fb",
+      "worker.py": "d02b2d4406f2493fd9e1c30eb9d712df352b3e7cec83f3157533f312c40b19b9"
+    }
+  },
+  "cases": [
+    {
+      "case": "case-001",
+      "track": "adb_drb",
+      "team_time_ratio": 0.9999428593623145,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8156968466937542,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.815683831460774,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 4.680964296912749
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 3.9316595166476596
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.6148877008785275
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.8808531760436578
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.12003475821306084
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8156195760238916,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.5645144190985893
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 1.015019868649245
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.5597891602187495
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.7460403694909318
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.12003475821306084
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8156519769690931,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.673806221214953
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.8098959051884483
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.2500833623021897
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.26751836661362416
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.12003475821306084
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8156730716582388,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.03177453565936
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 1.0214794527380144
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.15500762536271548
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.14400737647090978
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.4057739525548183
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8156053700949997,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 2.2699687850957423e-14
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 4.973964801227357e-15
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 6.776263578034403e-17
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 5.2632795241488905e-17
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 2.6469779601696886e-17
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "case-002",
+      "track": "worldbank_elt",
+      "team_time_ratio": 0.999919713271252,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1163537299726158,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0412118206731975,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 4.372061894613848
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 14.22561023244143
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 35.970189479586416
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 20.0
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 19.999999999999993
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0661766002885997,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 4.247090324445885
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 14.945508968068651
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 41.48691921574085
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 71.56928311056366
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 50.395416720902695
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0665529409889132,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 9.38570947347831
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 23.174544560413835
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 45.65445153356073
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 103.50674817809117
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 33.90077445484088
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 1.066256740828976,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 0.4551900320421267
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 1.8881245824652053
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 6.01200178276253
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 8.632235716007504
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 10.9638212085781
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1162641015835106,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 3.229069502538819e-13
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 1.9732961123315614e-13
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "case-003",
+      "track": "adb_drb",
+      "team_time_ratio": 1.0001395369972321,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 0.815605575684458,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.815614101011306,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 2.0258554345279958
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 1.0001848936578361
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.1964435585644961
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.9607759053708824
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 30.653658567969124
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8156208896543831,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.41093791511692296
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.8072059143767085
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.7994242971276183
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.0105923012607723
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 30.653658567969124
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157650390639901,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.659474104195497
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.3525468278681559
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.6174376951998269
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.40111074504837
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 12.253363811864178
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8156018829904497,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.2346385834294018
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.6491154140485442
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.47228975650598354
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.6623022378779553
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 6.499198003186904
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8157193828374147,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 4.2392712941459144e-14
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 3.5144732290440567e-15
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 7.211850651653315e-15
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 7.551138613597323e-15
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 4.194473524681832e-15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "case-004",
+      "track": "worldbank_elt",
+      "team_time_ratio": 1.0447677357837024,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1163692786358297,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0663030880969018,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 6.9913420859401
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 5.454116542890516
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 7.502558951289775
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 28.630470039962542
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 29.65157890296319
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0664323850069195,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 5.157540135749707
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 3.085749687740122
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 6.137198278012473
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 28.630470039962542
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 37.20467957473507
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0662158040795475,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 10.550786004424507
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 5.3434844259104075
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 1.1438113551834705
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 7.466809334981394
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 10.230896776352699
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0662283776327968,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 1.1385180715987988
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 1.4015095315111459
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 1.8498178487135086
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 10.284376708873813
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 10.90367143746974
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 1.166346603538841,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 5.022993827566028e-13
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 1.7218895430259401e-13
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 9.462128050782575e-15
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "case-005",
+      "track": "adb_drb",
+      "team_time_ratio": 0.9998847895686522,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8157287356443703,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157070809975266,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.7075640142874313
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.2970432594194575
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.5781767957965765
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.6266277417584281
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 2.3142791357084023
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.815734090982005,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.1904784070299444
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.23635398044579592
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.26482700835959594
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.4192798067372971
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.661259622584296
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157173043582588,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.4795550304167228
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.18839122062243321
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.4365154604637515
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.5754606655090401
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 2.811424688021149
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157435683533549,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 5.091355789197291
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 1.299349751192829
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.2470679290716873
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.6859896568704952
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.5257938745242086
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8156347551848739,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.3517065334768384e-13
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 2.2101428362834264e-14
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 2.527750687980501e-14
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 2.4680045132871096e-14
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.471645332103869e-14
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "case-006",
+      "track": "worldbank_elt",
+      "team_time_ratio": 1.0000030400065014,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1664483945351094,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0662548823747784,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 5.114916409155499
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 5.57055598301886
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 11.96594042074884
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 15.745618460883406
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0662516606971622,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 3.511178388530455
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 1.7984174928825611
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 11.359745120893082
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 22.706437790251755
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0664094970561564,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 5.5035039365427405
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 2.903896037969
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 3.08806410848991
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 5.857404589139263
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 1.066263688961044,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 1.28502033589884
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 2.0016731470698415
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 1.5609742035118699
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 4.42976901986923
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1664519405458122,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 2.3177081225735155e-14
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 3.913245911002265e-13
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 1.092738337041817e-14
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 3.5689078978127e-15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "public-01",
+      "track": "adb_drb",
+      "team_time_ratio": 0.9999500197470698,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8156577982008457,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8156401950400323,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 2.599513783837532
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.8395065070589879
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.8754847498821223
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.7459428570610558
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 13.104804233083032
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157157665118575,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.37687322558310316
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.39014960504293367
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.1969460565046601
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.4723140459057251
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 15.603582536547881
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157425869721919,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.758636079686037
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.40513454742784855
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.5972404986987486
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.9154463995959651
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 12.051662541625348
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8158100086729974,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.3966093612375017
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.7233154448040484
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.6109949744932348
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.7807287508997491
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 4.616147975357441
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8156170314177871,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 3.701779059943396e-14
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 5.973975937850597e-14
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 2.0159949624537817e-14
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 8.24603397203002e-15
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.3709740906880457e-13
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "public-02",
+      "track": "adb_drb",
+      "team_time_ratio": 1.0001362464738948,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 0.815716142533347,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8156546065583825,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.826408877437208
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.7370551575861379
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.0947708075864842
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 2.8475540626597513
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 13.63508000640545
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157081371173263,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.44177618206727626
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.34510435673665263
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.7809409420331391
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.6565121769400373
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 11.956492102223747
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 0.815700177103281,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.9180499797458321
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.3495995504048035
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.8921560574240806
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.0512122708148965
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 7.9913364462599334
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157209358178079,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.8319142422127246
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.47018112442320026
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.4831188225112128
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.8263761058907476
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 2.4898011487402116
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8158272809814662,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 3.701779059943396e-14
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 6.317365363048485e-14
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.2956647893939076e-14
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 3.0234340032752854e-15
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.1242043272418191e-13
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "public-03",
+      "track": "adb_drb",
+      "team_time_ratio": 0.9997901684297005,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 0.815849868580699,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.815661660162732,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 2.9274950405719626
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.6681234400470204
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.7482517918229776
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 2.104574101385041
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 37.54616456718013
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8158365678973496,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.3842015698757536
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.9529005130545671
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 2.6960725377597323
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 3.2602381650808963
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 37.54616456718013
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8155978156719357,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.6413083042592457
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.8724152636153543
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.7691972190084497
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.8387828497429484
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 12.428608241859145
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157237365376204,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.500536291693497
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.5680324228681375
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.0641448324227414
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.889567264375946
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.6897291877834564
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 0.815678677521646,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 3.701779059943394e-14
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 1.1498230265150554e-13
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 2.896864768048492e-14
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.0195983357866372e-14
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.9905274260476058e-13
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "public-04",
+      "track": "adb_drb",
+      "team_time_ratio": 0.9999873123327196,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 0.815681011416018,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8158308425918221,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.4647565764297343
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.6998289973947169
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 2.2363280805454586
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 2.5437786352114626
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 19.670881422796594
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.815677865408361,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.3487974579662125
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.5355625434352232
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 2.449556410699323
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 2.705853636214437
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 9.999999999999996
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157066400162876,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.6834859680544958
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.4418045250589348
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.0972055234187974
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.9944773618222428
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 13.561746821197588
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157491344027221,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.2230636463396505
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.7601865853662041
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.588212269118738
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.6973391145961358
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 5.062322276171295
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8156706623267382,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.868240259415008e-14
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 5.973975937850597e-14
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 4.462573100576751e-14
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 2.724321090576641e-14
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 1.3709740906880457e-13
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "public-05",
+      "track": "adb_drb",
+      "team_time_ratio": 1.0317659935140548,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 0.7905891234986484,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157625845633447,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 2.1631883952812814
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.802038058099447
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.9016245374159904
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 2.801194085480693
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 16.16717259819332
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8156432553660125,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.3201249856795947
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.39578584305927744
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.1707213220192272
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.5496122598422544
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 11.527799631725173
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8157529814634472,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 0.7057221786404123
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.30891900189036997
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 1.0943002923858873
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 1.3715156564904836
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 8.504418835148936
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 0.8156678818631917,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.2568813297241415
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 0.4613005425746431
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 0.7958039619732528
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 0.94517197665239
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 3.077281800824876
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 0.8157029724679887,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "term_expected_principal_loss_usd",
+              "normalised_rmse": 1.6674671621620524e-14
+            },
+            {
+              "target": "term_joint_attachment_probability",
+              "normalised_rmse": 3.545080425499807e-14
+            },
+            {
+              "target": "term_portfolio_loss_exceedance_probability",
+              "normalised_rmse": 5.2507555710048386e-15
+            },
+            {
+              "target": "term_portfolio_stop_loss_usd",
+              "normalised_rmse": 7.60174472488099e-15
+            },
+            {
+              "target": "term_both_bonds_exhausted_probability",
+              "normalised_rmse": 2.5443163003194746e-14
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "public-06",
+      "track": "worldbank_elt",
+      "team_time_ratio": 0.9996886005612364,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1167726248968393,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.016249600565061,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 5.8053291475909
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 7.306981395017429
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 3.9784036749901612
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 3.965068389666225
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 4.855613632061897
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0662246802821755,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 3.667583712832845
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 2.6769546706093474
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 4.39663781290803
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 4.415683360638602
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 5.8971088624258625
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 1.066223072586581,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 3.8031338104658867
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 2.4574365234940343
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.9033961750801655
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.9581820148948957
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 2.886352122479245
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0661808734294027,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 1.1256970984168093
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 1.4122562438872637
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.6514447445851216
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.6853217300375284
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.8023252037599686
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1164248625282198,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 2.380239104762026e-13
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 6.32330525052517e-14
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 8.881764657119e-15
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 6.84758534772016e-15
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 3.765149354579224e-15
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "public-07",
+      "track": "worldbank_elt",
+      "team_time_ratio": 0.9999930526586588,
+      "methods": {
+        "exact": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1162720669526607,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.0
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.0
+            }
+          ]
+        },
+        "mc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0161218356806785,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 7.776563292758514
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 7.189958258648689
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 2.1459944555100656
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 2.5785488654165856
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 3.2515029374731728
+            }
+          ]
+        },
+        "qmc": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0662905036006123,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 5.883474325642079
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 2.009351762983856
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 1.424745125714185
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 1.9072125270547233
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 3.016787223402845
+            }
+          ]
+        },
+        "stratified": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0661279235500842,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 10.257069113876865
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 3.6802462973359926
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.387631109789137
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.4342712917317007
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.7291295676511695
+            }
+          ]
+        },
+        "importance": {
+          "accuracy_pass": false,
+          "median_seconds": 1.0662823140155524,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 1.4384785129882534
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 1.808870650734443
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.5517528658430769
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 0.6075993950607896
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 0.6867618990640513
+            }
+          ]
+        },
+        "team": {
+          "accuracy_pass": true,
+          "median_seconds": 1.1162643118295819,
+          "recorded_runs": 10,
+          "metrics": [
+            {
+              "target": "annual_economic_loss_usd",
+              "normalised_rmse": 6.418833166899991e-13
+            },
+            {
+              "target": "annual_layer_payment_usd",
+              "normalised_rmse": 1.6270014994970214e-13
+            },
+            {
+              "target": "joint_layer_exceedance_rate_per_year",
+              "normalised_rmse": 6.896908012177231e-14
+            },
+            {
+              "target": "portfolio_layer_exceedance_rate_per_year",
+              "normalised_rmse": 2.946560126140559e-14
+            },
+            {
+              "target": "annual_layer_stop_loss_usd",
+              "normalised_rmse": 1.1018421978612993e-14
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
