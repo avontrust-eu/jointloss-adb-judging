@@ -171,6 +171,12 @@ The reference values for those two events, computed exactly, are 0.04413776873 f
 
 So what does this show? The circuits ran on a physical device and kept the signal we hoped to see. It does not show validated probability estimation, because the intervals missed the exact values, and it does not show a quantum advantage. Raw hardware counts, job identifiers, circuit payloads, notebooks and workflow links are excluded from this public snapshot. This is a hardware summary, not an independently replayable evidence bundle.
 
+### Hardware evidence
+
+[Evidence index](research/hardware/README.md) · [C3 result extracts and summary](research/hardware/c3-replication-summary.csv)
+
+The linked files are team-prepared redacted record and workflow excerpts, not IBM-issued receipts or independent attestations. Raw records remain private. The evidence index states the redactions and provenance limits.
+
 ### Follow-up hardware summary, 28–29 November 2026
 
 These later experiments are separate from the original 22 November study. Its 20 jobs, 192 QPU seconds and C1–C5 outcomes remain the historical record.

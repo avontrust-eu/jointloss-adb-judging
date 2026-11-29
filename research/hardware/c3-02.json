@@ -1,0 +1,79 @@
+{
+  "schema": "quantassess-redacted-c3-record-v1",
+  "label": "Team-prepared extract from project workflow output; not an IBM-issued receipt",
+  "run_alias": "C3-02",
+  "backend": "ibm_kingston",
+  "submission_log_timestamp_utc": "2026-11-28T09:23:56.0267019Z",
+  "reported_qpu_seconds": 37,
+  "qpu_time_scope": "Whole paired job including both circuit variants and calibration, not the deferred-flag circuit alone",
+  "exact_rain_probability": 0.016982894800245174,
+  "exact_reference_source": "Project reference recorded in the archived C3 runner records; not an IBM-computed reference",
+  "results": {
+    "original": {
+      "estimate_probability": 0.01795489689136334,
+      "ci95_probability": [
+        0.0176222518469427,
+        0.01828820070599877
+      ],
+      "C3_interval_and_error_criterion": false,
+      "fit_model": "prep_decay",
+      "goodness_of_fit_p": 1.9840536880171084e-9,
+      "powers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "shots_per_power": [
+        8192,
+        8192,
+        8192,
+        8192,
+        8192,
+        8192
+      ]
+    },
+    "deferred_flag": {
+      "estimate_probability": 0.01699369855599744,
+      "ci95_probability": [
+        0.016768037961873455,
+        0.017217375559386575
+      ],
+      "C3_interval_and_error_criterion": true,
+      "fit_model": "prep_decay",
+      "goodness_of_fit_p": 0.6837675745662466,
+      "powers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "shots_per_power": [
+        8192,
+        8192,
+        8192,
+        8192,
+        8192,
+        8192
+      ]
+    }
+  },
+  "omitted": [
+    "Job identifiers and tags",
+    "Private source/workflow/artifact URLs",
+    "Account, quota and credential environment",
+    "Physical mapping and circuit plan",
+    "Calibration details",
+    "Raw histograms"
+  ],
+  "limitations": [
+    "Workflow output and probability fits were produced by team-run code, not independently certified by IBM",
+    "No IBM-native receipt or screenshot included",
+    "All three jobs were on 28 November UTC; two-UTC-date replication is not established",
+    "C2 remains unresolved; no full-oracle validation or quantum advantage"
+  ]
+}

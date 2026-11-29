@@ -1,0 +1,8 @@
+TEAM-PREPARED REDACTED WORKFLOW EXCERPT — NOT AN IBM RECEIPT
+Run alias: C3-02
+Only submission and QPU-time output lines retained. Other log sections omitted.
+Job ID and tags redacted. Timestamps and QPU-time value preserved.
+These are team runner messages, not provider-signed attestations.
+
+2026-11-28T09:23:56.0267019Z Submitted [JOB_ID_REDACTED] to ibm_kingston. [TAGS_REDACTED]
+2026-11-28T09:24:44.4792270Z Measured QPU seconds: 37.0
