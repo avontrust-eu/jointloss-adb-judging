@@ -1,6 +1,6 @@
 # QuantAssess reviewer benchmark
 
-Reproduce all five three-year bond scenarios and all 25 metric cells from Table 5 of the ADB Quantum Innovation Challenge brief. The benchmark runs on a CPU from a repository checkout using the transcribed Table 5 fixture and the QuantAssess solvers.
+Reproduce all five three-year bond scenarios and all 25 metric cells from Table 5 of the [ADB Quantum Innovation Challenge brief](https://challenges.adb.org/en/challenges/quantum-joint-loss-challenge). The benchmark runs on a CPU from a repository checkout using the transcribed Table 5 fixture and the QuantAssess solvers.
 
 ## Run it
 
@@ -35,14 +35,14 @@ Replace the base case's annual joint distribution with the product of the two co
 
 The benchmark must accept the control's US$10,063,513.35 expected loss and reject all four joint-tail metrics against both sets of base-case references. Joint attachment falls from 4.41378% to 2.71564%. Joint exhaustion falls from 0.00316330% to 0.00039239%, an **8.06× understatement**. Both control expectations passed in the recorded run. This shows how a model can reproduce expected portfolio loss while missing the effect of dependence on joint payouts.
 
-These checks establish classical numerical parity for the five synthetic bond scenarios in the published brief. The organizer's two annual World Bank event-loss-table cases require separate validation. Revision 12's quantum evidence remains in the release notes.
+These checks establish classical numerical parity for the five synthetic bond scenarios in the published brief. The organizer's two annual World Bank event-loss-table cases require separate validation. Archived quantum evidence is retained privately.
 
 
 ## Official qjlb checker
 
 The external runner covers the five three-year bond cases and the annual World Bank event-loss-table cases `kaz-kgz-base` and `tjk-uzb-base`. It invokes QuantAssess through `team_solver.py` and checks each response with the organizer’s `qjlb` validators and metric tolerances. The bond path uses QuantAssess’s exact dynamic program. The ELT path sums annual event rates weighted by per-event losses and layer payouts. Both paths run on a classical CPU.
 
-Obtain the organizer’s `adb-challenge-quantum-joint-loss-scenario-public-main.zip` from the challenge materials. Use the original archive with SHA-256 `89d4139f809c316294b6115f115724b2af2304cba1992774e2d5086e49f7c79b`, as recorded in the published benchmark source audit. Install this repository’s `requirements.txt` and any dependencies specified by the official package.
+Obtain the organizer’s `adb-challenge-quantum-joint-loss-scenario-public-main.zip` from the challenge materials. Use the original archive with SHA-256 `89d4139f809c316294b6115f115724b2af2304cba1992774e2d5086e49f7c79b`. Install this repository’s `requirements.txt` and any dependencies specified by the official package.
 
 ```bash
 python -m quantassess.official_benchmark --archive /path/to/official.zip
@@ -58,6 +58,6 @@ python /path/to/jointloss-adb/team_solver.py --request request.json --output res
 
 The official seven-case run is pending access to the pinned archive. The self-contained Table 5 benchmark above can run independently.
 
-## Sampling comparison and evaluation table
+## Scope of the official checker
 
-See exact-variance tuning for four methods across all 25 DRB targets and scenarios under explicit query units. The existing official runner also writes a CSV beside its organiser JSON, preserving checker status. A separately named evaluation-v1 schema has not been independently verified.
+The instructions above describe a separate seven-case check. They do not reproduce the prior provisional 13-case evaluation-v1 result cited in the project README. This snapshot includes neither the frozen 13-case replay bundle nor its saved evaluator report. Private inputs remain excluded.

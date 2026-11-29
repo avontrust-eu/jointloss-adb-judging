@@ -1,22 +1,23 @@
 # QuantAssess Python package
 
-This package contains the maintained model and verification code. It includes exact classical inference, tensor-network operations, quantum-circuit construction, simulation utilities, amplitude-estimation components, resource accounting, and release checks.
+This public snapshot includes the classical joint-loss model, solver, benchmark modules and bounded quantum simulation utilities.
 
-Run package commands from the repository root with Python 3.12. For example:
+Run from the repository root with Python 3.12:
 
 ```bash
-python -m quantassess.quantassess
+python -m pip install -r requirements.txt
 python -m quantassess.reviewer_benchmark
 ```
 
-The command-line entry points are modules so they use the same package imports as tests and other project tools. The project-level `README` describes the supported environment and summarizes the saved evidence. The full release check requires files omitted from this public snapshot and is not supported here.
+## Terminal sampler
 
-## Module guide
+`terminal_sampling.py` adds a defensive multi-target terminal sampler and a conditional annual bridge. `terminal_benchmark.py` compares sampling methods while reporting setup costs separately.
 
-- `tensor_engine.py`, `exact_network.py`, `cross_peril.py`, and `data_limited.py` implement the probability models and classical reference calculations.
-- `quantum_candidate.py`, `quantum_hybrid_network.py`, `quantum_resources.py`, and `quantum_mps.py` build or analyze the bounded quantum circuits and simulators.
-- `compressed_queries.py`, `importance_v7.py`, `intervals.py`, and `query_cache.py` provide sampling, rare-event, uncertainty, and query utilities.
-- `benchmark*.py`, `study_v2.py`, `research_v4.py`, and `frontier_v7.py` run or summarize named benchmark studies.
-- `verify_release.py`, `frozen_phase1_audit.py`, `phase1_source_recovery.py`, and `platform_resources.py` check release evidence, recovered files, and platform measurements.
+```bash
+python -m quantassess.terminal_benchmark --budget 4096 --repeats 256 --seed-start 2026114000 --bridge-repeats 32
+python -m unittest discover -s tests -p 'test_terminal_sampling.py'
+```
 
-Files in this package are current source unless their name or documentation identifies them as a historical study generator or compatibility module. Frozen Phase 1 source and private release inputs are excluded from this snapshot.
+See the [protocol](../docs/terminal-sampler.md) and [saved summary](../dist/terminal-sampler/benchmark.md). The proposal uses an exact terminal law and exact target means; direct exact inference remains faster and is the operational reference.
+
+The full release check is unsupported in this public snapshot because its archived inputs, manifest and complete regression suite are excluded. The [project README](../README.md) identifies which results are historical summaries and which benchmarks can be reproduced here.
