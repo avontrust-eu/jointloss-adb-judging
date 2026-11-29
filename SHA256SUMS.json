@@ -1,6 +1,6 @@
 {
   "LICENSE": "5fe2e5e0464dab612bab1f650b0392bac6e54c640da3ec2ae94ceee038001dfa",
-  "README.md": "7ced876179a4d23cd4dd09485a0775818c83ddf9160d18f84c7ee04b941e7164",
+  "README.md": "cd5ff383c91f0b928c5ed23f15dd0d24ab85cf831a8141656bae8cc38079de68",
   "config/review_gates.json": "ec311bbb0465cb06d0199c034a21fcfd5bc1eea1638bf256d56ebeb33f1cf0d7",
   "config/table5_reference.json": "81ae9cc0c1088bc655792426dc9505bc1702087e5da4eddffda23a3aeb328e5b",
   "dist/adaptive-ce/comparison.csv": "3363b7cc7f71e7ff4a9d43166f3fa3d3a8ec65f5ce9ab06c188c147d8accb69a",
@@ -92,6 +92,10 @@
   "research/hardware/c3-03-log.txt": "58859da6c53237c6f833f39af73f228f824fee9d6f669489859621b1eee72b84",
   "research/hardware/c3-03.json": "d97c52905eec9d4f577e527248860c028f9fbfbc0cd4dc9ff619460e0a6908b4",
   "research/hardware/c3-replication-summary.csv": "5b805cf2ed1b1b8784204c00e4bd348299165dc69d0f03f836b118f680ca8bd7",
+  "submission/QuantAssess-Judge-Package.zip": "22e34f6a89cafd991a466ff62041bd5e5a04d444ba82bda41a68c55dc8244ccd",
+  "submission/README.md": "03ed7f7e7aa8d8ff12026c29f10a3fd9828f9634480aa5484914e7e2a1860ee4",
+  "submission/kingston-v5-figures/fig1_state_preparation.png": "01de50a24998af503508c122bb833b8af0da99adc78f56bf877ee23bbf07a974",
+  "submission/kingston-v5-figures/fig2_amplification.png": "21110a07d62ffdc4f2ac38849c86d99456d9ae15f7d1bb4c677c9dbcefd5269e",
   "team_solver.py": "f5e4fde9f6cabaca37ce43bdb6ea6c2ee2653fa6307680abc3d8e1b05c8cec97",
   "tests/__init__.py": "35d483f3029b7a90ae01078642bc70354c12b1dd15dcabc3aa7c627968985330",
   "tests/test_table5_reference.py": "4892ed8cef333e7ffff10dcb648f91aa16bddfd464ccc9983cea0da912495aae",

@@ -36,6 +36,7 @@ See the [claim-to-result index](docs/EVIDENCE_INDEX.md) for commands and scope, 
 - [How the project fits together](#how-the-project-fits-together)
 - [Results](#results)
 - [Try it yourself](#try-it-yourself)
+- [Kingston v5 judge package](#kingston-v5-judge-package)
 - [IBM Kingston hardware summary](#ibm-kingston-hardware-summary)
 - [Why the solver is built the way it is](#why-the-solver-is-built-the-way-it-is)
 - [Repository layout](#repository-layout)
@@ -164,6 +165,22 @@ python -m unittest discover -s tests -p 'test_terminal_sampling.py'
 ```
 
 See the [terminal sampler protocol](docs/terminal-sampler.md) and [saved summary](dist/terminal-sampler/benchmark.md). Exact target means are part of proposal setup; direct exact inference remains faster. The complete release check and archived pipelines require files excluded from this snapshot.
+
+## Kingston v5 judge package
+
+The [lightweight judge ZIP](submission/QuantAssess-Judge-Package.zip) includes the v5 results, supplied preregistration notes and plan, and a NumPy-only check of the ideal probabilities for the 19-qubit joint-attachment circuit and the three-qubit rain circuit.
+
+The v5 report records 578 QPU seconds. C1 passed with dynamical decoupling and twirling, and C4 demonstrated rain amplification. C2 missed the joint-attachment reference (best corrected estimate 18.4% ± 1.8 percentage points against 4.41%). C3 missed its interval criterion (best estimate 1.850%, with an interval of 1.764%–1.937% against 1.698%). See the [later follow-up](#follow-up-hardware-summary-2829-november-2026) for three C3 passes with a shallower circuit. Full C2 remains unresolved.
+
+The v5 report uses a 600-second allowance and records C5 as passed. The supplied plan text lists 450 seconds and has a different SHA-256 from the digest in the source notes. The supplied plan therefore does not independently verify the reported v5 budget criterion.
+
+### Stage-wise state preparation
+
+![Raw register marginals and retained signal across the three circuit stages.](submission/kingston-v5-figures/fig1_state_preparation.png)
+
+### Rain amplitude amplification
+
+![Three-qubit Grover amplification compared with a same-depth control without the oracle.](submission/kingston-v5-figures/fig2_amplification.png)
 
 ## IBM Kingston hardware summary
 
