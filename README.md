@@ -41,6 +41,7 @@ See the [claim-to-result index](docs/EVIDENCE_INDEX.md) for commands and scope, 
 - [Why the solver is built the way it is](#why-the-solver-is-built-the-way-it-is)
 - [Repository layout](#repository-layout)
 - [What is still open](#what-is-still-open)
+- [Phase 2 features](#phase-2-features)
 - [Data sources, AI usage and license](#data-sources-ai-usage-and-license)
 
 ## The short version
@@ -263,6 +264,13 @@ We would rather list the gaps than have you find them.
 - **Four items remain for later work.** Contract-specific precipitation calibration, independent specialist certification, revised CUDA parity and full-oracle hardware validation.
 
 Quantum advantage remains unestablished, and exact classical inference remains the preferred operational method for the model studied. 
+
+## Phase 2 features
+
+These post-submission updates are separate from the Phase 1 results above.
+
+- **Cross-border sensitivity.** A two-country synthetic study reproduces all five frozen ADB base targets and tests how shared earthquake frequency, severity dependence, common rainfall and cross-peril timing affect stop-loss. It checks whether each country's payout distribution stays fixed to distinguish dependence-only changes from broader sensitivity. This update also fixes the full release check in the development repository.
+- **Faster exact DRB inference.** In the warm RunPod ADB Base benchmark, median wall time was 0.150 ms for the integrated `pure_drb`, 0.243 ms for QuantAssess `exact_dp` and 0.338 ms for the comparison solver. All five outputs agreed across all five published three-year scenarios. Full source-tree provenance remains unverified, and first-quote latency was unmeasured.
 
 ## Data sources, AI usage and license
 
